@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Campaign Report</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    background: #f4f5f7;
+    color: #1f2937;
+    line-height: 1.5;
+  }
+  .page {
+    width: min(920px, calc(100% - 32px));
+    margin: 32px auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  }
+  .header {
+    padding: 42px 48px 36px;
+    background: #111827;
+    color: #fff;
+  }
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    opacity: .65;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0; font-size: 34px; letter-spacing: -1px; }
+  .subtitle { margin: 8px 0 0; color: #d1d5db; font-size: 14px; }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 26px;
+  }
+  .meta-card {
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.06);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .meta-label { font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: .8px; }
+  .meta-value { margin-top: 2px; font-size: 15px; font-weight: 600; }
+  .content { padding: 40px 48px 48px; }
+  .section { margin-bottom: 38px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+  .section-title:before {
+    content: "";
+    width: 4px;
+    height: 19px;
+    background: #111827;
+    border-radius: 3px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .stat {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fafafa;
+  }
+  .stat-label { color: #6b7280; font-size: 12px; }
+  .stat-value { font-size: 27px; font-weight: 750; margin-top: 3px; letter-spacing: -.5px; }
+  .funds {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eef0f2;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row-label { color: #4b5563; }
+  .row-value { font-weight: 650; text-align: right; }
+  .formula { font-size: 12px; color: #9ca3af; margin-left: 5px; }
+  .total {
+    background: #f3f4f6;
+    font-size: 16px;
+  }
+  .pending {
+    margin-top: 18px;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: #111827;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .pending-label { color: #d1d5db; font-size: 13px; }
+  .pending-value { font-size: 30px; font-weight: 800; }
+  .note {
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: #f9fafb;
+    border-left: 3px solid #9ca3af;
+    color: #6b7280;
+    font-size: 12px;
+  }
+  .footer {
+    padding: 20px 48px;
+    border-top: 1px solid #eef0f2;
+    color: #9ca3af;
+    font-size: 11px;
+    text-align: center;
+  }
+  @media (max-width: 640px) {
+    .header, .content { padding-left: 24px; padding-right: 24px; }
+    .meta, .stats { grid-template-columns: 1fr; }
+    .pending { align-items: flex-start; flex-direction: column; }
+    .footer { padding-left: 24px; padding-right: 24px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .page { width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="eyebrow">Campaign Performance &amp; Funds</div>
+      <h1>WhatsApp Message Report</h1>
+      <p class="subtitle">Campaign delivery summary and recharge reconciliation</p>
+
+      <div class="meta">
+        <div class="meta-card">
+          <div class="meta-label">Campaign Completed</div>
+          <div class="meta-value">10:00 PM · Saturday</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Report Generated</div>
+          <div class="meta-value">5:00 PM · Monday</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="section">
+        <h2 class="section-title">Message Performance</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total Unique Audience</div>
+            <div class="stat-value">81,820</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Messages Sent</div>
+            <div class="stat-value">65,284</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Delivered</div>
+            <div class="stat-value">62,532</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Read</div>
+            <div class="stat-value">42,612</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">Funds &amp; Recharge Summary</h2>
+        <div class="funds">
+          <div class="row">
+            <div class="row-label">Total Credits Used <span class="formula">65,284 × 1.09</span></div>
+            <div class="row-value">₹71,160</div>
+          </div>
+          <div class="row">
+            <div class="row-label">Existing WCC Recharge</div>
+            <div class="row-value">₹8,772</div>
+          </div>
+          <div class="row">
+            <div class="row-label">Recharge Done <span class="formula">₹62,388 + ₹1,500</span></div>
+            <div class="row-value">₹63,888</div>
+          </div>
+          <div class="row">
+            <div class="row-label">GST @ 18%</div>
+            <div class="row-value">₹11,499</div>
+          </div>
+          <div class="row total">
+            <div class="row-label"><strong>Total Amount</strong></div>
+            <div class="row-value"><strong>₹75,387</strong></div>
+          </div>
+          <div class="row">
+            <div class="row-label">Amount Received</div>
+            <div class="row-value">₹53,100</div>
+          </div>
+        </div>
+
+        <div class="pending">
+          <div>
+            <div class="pending-label">Outstanding / Pending Amount</div>
+            <div class="pending-value">₹22,287</div>
+          </div>
+          <div class="pending-label">Amount remaining to be settled</div>
+        </div>
+
+        <div class="note">
+          Figures are presented as provided for the campaign report. GST and total values are shown using the supplied rounded figures.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      WhatsApp Campaign Report · Confidential
+    </footer>
+  </main>
+</body>
+</html>
